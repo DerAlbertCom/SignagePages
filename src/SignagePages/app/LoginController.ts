@@ -1,6 +1,6 @@
 /// <reference path="../Scripts/typings/angularjs/angular.d.ts" />
 
-module Pages.Controller {
+module Pages.Controllers {
     export var Login : any[] = ['$scope', LoginController]
 
     export interface ILoginScope extends ng.IScope

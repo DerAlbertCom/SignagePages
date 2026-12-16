@@ -1,11 +1,12 @@
 var Pages;
 (function (Pages) {
                 var app = angular.module('SignagePages', [
+        'ngRoute',
         'ngResource'
     ]);
-    app.controller(Controllers);
-    app.directive(Directives);
-    app.factory(Factories);
+    app.controller(Pages.Controllers);
+    app.directive(Pages.Directives);
+    app.factory(Pages.Factories);
     configure(Pages, 'Routes', '$routeProvider', app.config);
     configure(Pages, 'Startup', '$window', app.run);
     function configure(ns, collection, defaultProvider, configureFunc) {

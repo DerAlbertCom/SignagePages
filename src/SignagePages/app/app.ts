@@ -6,7 +6,7 @@ module Pages {
     export module Directives { }
     export module Factories { }
 
-    var app = angular.module('SignagePages', ['ngResource']);
+    var app = angular.module('SignagePages', ['ngRoute', 'ngResource']);
 
     app.controller(Controllers);
     app.directive(Directives);

@@ -23,6 +23,7 @@ namespace SignagePages.StartUp
             var frameworkBundle = new ScriptBundle("~/resources/framework_js")
                 .Include("~/Scripts/jQuery-{version}.js",
                          "~/Scripts/angular.js",
+                         "~/Scripts/angular-route.js",
                          "~/Scripts/angular-resource.js",
                          "~/Scripts/i18n/angular-locale_de-de.js",
                          "~/Scripts/bootstrap.js");

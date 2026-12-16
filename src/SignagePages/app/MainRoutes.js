@@ -3,7 +3,9 @@ var Pages;
     (function (Routes) {
         Routes.Main = [
             '$routeProvider', 
-            function ($routeProvider) {
+            '$locationProvider', 
+            function ($routeProvider, $locationProvider) {
+                $locationProvider.hashPrefix('');
                 $routeProvider.when('/home', {
                     templateUrl: 'home.cshtml',
                     controller: 'Home'

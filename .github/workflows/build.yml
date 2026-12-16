@@ -3,7 +3,7 @@ name: build
 on:
   pull_request:
   push:
-    branches: [fix/dependency-security-updates, baseline/deps-ci-tmp]
+    branches: [fix/dependency-code-migration]
   workflow_dispatch:
 
 concurrency:
@@ -27,4 +27,7 @@ jobs:
         run: |
           $mspec = Get-ChildItem -Path src/packages -Recurse -Filter mspec-clr4.exe | Select-Object -First 1
           & $mspec.FullName src/SignagePages.Specs/bin/Release/SignagePages.Specs.dll
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $xunit = Get-ChildItem -Path src/packages -Recurse -Filter xunit.console.clr4.exe | Select-Object -First 1
+          & $xunit.FullName src/SignagePages.Specs/bin/Release/SignagePages.Specs.dll
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
