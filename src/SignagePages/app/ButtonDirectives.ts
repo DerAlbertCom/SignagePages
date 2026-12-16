@@ -5,22 +5,22 @@ module Pages.Directives {
     
     function buttonEditDirective(): ng.IDirectiveLinkFunction {
         return function (scope, element, attrs) {
-            element.addClass('btn btn-primary btn-mini');
-            element.prepend("<i class='icon-edit icon-white'></i>");
+            element.addClass('btn btn-primary btn-xs');
+            element.prepend("<i class='glyphicon glyphicon-pencil'></i>");
         };
     }
 
     function buttonSubmitDirective(): ng.IDirectiveLinkFunction {
         return function (scope, element, attrs) {
-            element.addClass('btn btn-info btn-small');
-            element.prepend("<i class='icon-ok icon-white'></i>");
+            element.addClass('btn btn-info btn-sm');
+            element.prepend("<i class='glyphicon glyphicon-ok'></i>");
         };
     }
 
     function buttonEjectDirective(): ng.IDirectiveLinkFunction {
         return function (scope, element, attrs) {
-            element.addClass('btn btn-warning btn-mini');
-            element.prepend("<i class='icon-eject icon-white'></i>");
+            element.addClass('btn btn-warning btn-xs');
+            element.prepend("<i class='glyphicon glyphicon-eject'></i>");
         };
     }
     

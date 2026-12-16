@@ -1,7 +1,7 @@
 var Pages;
 (function (Pages) {
-    (function (Controller) {
-        Controller.Login = [
+    (function (Controllers) {
+        Controllers.Login = [
             '$scope', 
             LoginController
         ];
@@ -9,6 +9,6 @@ var Pages;
             $scope.userName = "Foo";
             $scope.password = "";
         }
-    })(Pages.Controller || (Pages.Controller = {}));
-    var Controller = Pages.Controller;
+    })(Pages.Controllers || (Pages.Controllers = {}));
+    var Controllers = Pages.Controllers;
 })(Pages || (Pages = {}));
