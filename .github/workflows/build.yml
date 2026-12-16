@@ -1,0 +1,30 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [fix/dependency-security-updates, baseline/deps-ci-tmp]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - uses: nuget/setup-nuget@v2
+      - name: Restore
+        run: nuget restore src/SignagePages.sln
+      - name: Build
+        run: msbuild src/SignagePages.sln /p:Configuration=Release /p:TargetFrameworkVersion=v4.8 /m /verbosity:minimal
+      - name: Test
+        shell: pwsh
+        run: |
+          $mspec = Get-ChildItem -Path src/packages -Recurse -Filter mspec-clr4.exe | Select-Object -First 1
+          & $mspec.FullName src/SignagePages.Specs/bin/Release/SignagePages.Specs.dll
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
